@@ -1,0 +1,25 @@
+server:
+  port: 8888  # Port du gateway
+
+spring:
+  application:
+    name: gateway
+
+  cloud:
+    gateway:
+      routes:
+        # Route vers SERVICE-CLIENT
+        - id: service-client
+          uri: http://localhost:8088  # Port du service client
+          predicates:
+            - Path=/SERVICE-CLIENT/clients/**   # toutes les URL qui commencent par /SERVICE-CLIENT/clients
+          filters:
+            - RewritePath=/SERVICE-CLIENT/(?<segment>.*), /${segment}
+
+        # Route vers SERVICE-VOITURE
+        - id: service-voiture
+          uri: http://localhost:8089  # Port du service voiture
+          predicates:
+            - Path=/SERVICE-VOITURE/voitures/**  # toutes les URL qui commencent par /SERVICE-VOITURE/voitures
+          filters:
+            - RewritePath=/SERVICE-VOITURE/(?<segment>.*), /${segment}
